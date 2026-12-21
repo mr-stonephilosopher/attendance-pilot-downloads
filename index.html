@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TUX8+1AZ5f72ZZgITXp1F1mzYlc9OZJEl1z/suANWew='; style-src 'unsafe-inline'; connect-src https://br-rapid-rain-bikqtvcz-attendance.compute.c-5.ap-southeast-1.aws.neon.tech; base-uri 'none'; form-action 'none'"><title>Attendance · Local office</title>
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Bz0/R0HgAbqg+fWNokjRjlzEvOqMK+Bg3S2dVlNpoJU='; style-src 'unsafe-inline'; connect-src https://safe-attendance-pilot.netlify.app; base-uri 'none'; form-action 'none'"><title>Attendance · Local office</title>
 <style>
 :root{--ink:#172b4d;--muted:#44546f;--blue:#0c66e4;--dark:#0052cc;--light:#e9f2ff;--line:#dcdfe4;--bg:#f7f8f9;--green:#216e4e}
 *{box-sizing:border-box}
@@ -263,7 +263,7 @@ function signout(){resetPortal();ownerSession=false;el('inviteForm').reset();el(
 }
 async function api(path,body){
  const g=generation
- const res=await fetch('https://br-rapid-rain-bikqtvcz-attendance.compute.c-5.ap-southeast-1.aws.neon.tech'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'})
+ const res=await fetch('https://safe-attendance-pilot.netlify.app'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'})
  const value=await res.json()
  if(g!==generation)throw Error('Session changed')
  if(res.status===401)signout()
@@ -531,7 +531,7 @@ async function refresh(){
 el('access').onsubmit=e=>{e.preventDefault();generation++;key=el('credential').value.trim();el('access').reset();run(refresh)}
 el('export').onclick=()=>run(async()=>{
  const g=generation
- const res=await fetch('https://br-rapid-rain-bikqtvcz-attendance.compute.c-5.ap-southeast-1.aws.neon.tech/report.csv',{headers:{Authorization:'Bearer '+key}})
+ const res=await fetch('https://safe-attendance-pilot.netlify.app/report.csv',{headers:{Authorization:'Bearer '+key}})
  if(!res.ok)throw Error('Export unavailable. Check your access key.')
  const blob=await res.blob()
  if(g!==generation)return
@@ -568,7 +568,7 @@ if(adminOnly)setInterval(()=>{
 },30000)
 let ownerSession=false,requiresFactor=false,configLoaded=false
 async function loadLoginConfig(){
- const response=await fetch('https://br-rapid-rain-bikqtvcz-attendance.compute.c-5.ap-southeast-1.aws.neon.tech/auth-config',{cache:'no-store'})
+ const response=await fetch('https://safe-attendance-pilot.netlify.app/auth-config',{cache:'no-store'})
  if(!response.ok)throw Error('Cannot load sign-in settings. Please retry.')
  const cfg=await response.json()
  requiresFactor=cfg.mfa===true
